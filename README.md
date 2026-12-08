@@ -1,0 +1,12 @@
+# CM-3.WBSps.ca
+
+**CM-3 RHYTHM**, a Computer Module (software only) of the Ward-Beck XTM's SCANALYZERS rack, 2 units wide: the tempo; four lamps for the beat in the bar: the attacks, a rule on every beat, red on each downbeat.
+
+## Layout
+
+| | |
+|---|---|
+| `web/CM-3.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) as `CM-3.WBSps.ca/`; it draws from that rack's shared engine (`Scanalyzers.WBSps.ca/web/`), which the rack's view runs once for all its modules |
+
+Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+Copyright (c) 2016 Tony Kuzub. All rights reserved.
