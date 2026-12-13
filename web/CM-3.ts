@@ -1,9 +1,13 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/** CM-3 RHYTHM: the attacks, beats and bars */
+/**
+ * CM-3 RHYTHM: the history of the attacks, the beats and the bars.
+ *
+ * Why: one module, one repo (CM = Computer Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-3.WBSps.ca/`.
+ */
 import type { Win } from '../../web/engine';
 import { Z, LABEL, type G } from '../../web/kit';
 
-/** The attacks as bars from the left; a beat a faint rule, a bar's downbeat a bright one */
+/** Draws the attacks as bars from the left, each beat as a faint line, and each downbeat as a bright red line. Why: the history of CM-3. */
 export function drawRhythm(g: G, rows: Win[]): void {
   const { ctx, w, h } = g;
   let bar = 0;
