@@ -2,7 +2,7 @@
 /**
  * CM-3 RHYTHM: the history of the attacks, the beats and the bars.
  *
- * Why: one module, one repo (CM = Computer Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-3.WBSps.ca/`.
+ * Why: one module, one repo (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-3.WBSps.ca/`.
  */
 import type { Win } from '../../web/engine';
 import { Z, LABEL, type G } from '../../web/kit';
