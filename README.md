@@ -39,10 +39,11 @@ Hold the model number CM-3 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers).
 
-1. PUSH input key 1 to 4, with music.
-2. TURN the wheel to see older sound.
-3. WATCH the screen show the BPM.
-4. WATCH lamps 1 to 4 follow the bar.
+1. HOLD input key 1 to open the list.
+2. PICK a source with music.
+3. TURN the wheel to see older sound.
+4. WATCH the screen show the BPM.
+5. WATCH lamps 1 to 4 follow the bar.
 <!-- /made:use -->
 
 ## Controls
