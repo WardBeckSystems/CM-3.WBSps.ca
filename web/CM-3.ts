@@ -2,23 +2,23 @@
 /**
  * CM-3 RHYTHM: the history of the attacks, the beats and the bars.
  *
- * Why: one module, one repo (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-3.WBSps.ca/`.
+ * Why: one module, one repository (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `CM-3.WBSps.ca/`.
  */
 import type { AnalysisWindow } from '../../web/engine';
-import { Z, LABEL, type G } from '../../web/kit';
+import { zoom, LABEL, type Surface } from '../../web/kit';
 
 /** Draws the attacks as bars from the left, each beat as a faint line, and each downbeat as a bright red line. Why: the history of CM-3. */
-export function drawRhythm(g: G, rows: AnalysisWindow[]): void {
-  const { ctx, w, h } = g;
+export function drawRhythm(surface: Surface, rows: AnalysisWindow[]): void {
+  const { context, width, height } = surface;
   let bar = 0;
-  rows.forEach((r, k) => {
-    const y = k * Z.row;
-    if (y > h) return;
-    if (r.beat) {
-      ctx.fillStyle = r.beat === 2 ? g.red : g.dim;
-      ctx.fillRect(0, y, w, r.beat === 2 ? 2 : 1);
-      if (r.beat === 2 && ++bar) { ctx.fillStyle = g.ink; ctx.font = LABEL; ctx.textAlign = 'right'; ctx.fillText('▸', w - 2, y + 9); }
+  rows.forEach((row, rowIndex) => {
+    const top = rowIndex * zoom.row;
+    if (top > height) return;
+    if (row.beat) {
+      context.fillStyle = row.beat === 2 ? surface.red : surface.dim;
+      context.fillRect(0, top, width, row.beat === 2 ? 2 : 1);
+      if (row.beat === 2 && ++bar) { context.fillStyle = surface.ink; context.font = LABEL; context.textAlign = 'right'; context.fillText('▸', width - 2, top + 9); }
     }
-    if (r.onset > 0) { ctx.fillStyle = g.mark; ctx.fillRect(0, y, Math.max(3, r.onset * w * 0.85), Math.max(4, Z.row)); }
+    if (row.onset > 0) { context.fillStyle = surface.mark; context.fillRect(0, top, Math.max(3, row.onset * width * 0.85), Math.max(4, zoom.row)); }
   });
 }
