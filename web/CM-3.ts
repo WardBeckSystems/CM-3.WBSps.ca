@@ -4,11 +4,11 @@
  *
  * Why: one module, one repo (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-3.WBSps.ca/`.
  */
-import type { Win } from '../../web/engine';
+import type { AnalysisWindow } from '../../web/engine';
 import { Z, LABEL, type G } from '../../web/kit';
 
 /** Draws the attacks as bars from the left, each beat as a faint line, and each downbeat as a bright red line. Why: the history of CM-3. */
-export function drawRhythm(g: G, rows: Win[]): void {
+export function drawRhythm(g: G, rows: AnalysisWindow[]): void {
   const { ctx, w, h } = g;
   let bar = 0;
   rows.forEach((r, k) => {
