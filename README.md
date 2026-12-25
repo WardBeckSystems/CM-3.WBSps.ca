@@ -69,7 +69,7 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 
 | Export | File | What it is |
 |---|---|---|
-| `drawRhythm(g, rows)` | [web/CM-3.ts](web/CM-3.ts) | Draws the attacks as bars from the left, each beat as a faint line, and each downbeat as a bright red line. |
+| `drawRhythm(surface, rows)` | [web/CM-3.ts](web/CM-3.ts) | Draws the attacks as bars from the left, each beat as a faint line, and each downbeat as a bright red line. |
 <!-- /made:hooks -->
 
 ## Build with it
@@ -78,18 +78,18 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 The example [docs/example.ts](docs/example.ts):
 
 ```ts
-// Two seconds of a 440 Hz tone, drawn as CM-3 draws its history.
+// Two seconds of a 440 hertz tone, drawn as CM-3 draws its history.
 import { ScanEngine } from '../../web/engine';
 import { sized } from '../../web/kit';
 import { drawRhythm } from '../web/CM-3';
 
 const engine = new ScanEngine(); // it needs no page: it runs in a worker or a test too
 for (let at = 0; at < 96000; at += 1024) {
-  const block = Float32Array.from({ length: 1024 }, (_, i) => 0.2 * Math.sin((2 * Math.PI * 440 * (at + i)) / 48000));
+  const block = Float32Array.from({ length: 1024 }, (_, sampleIndex) => 0.2 * Math.sin((2 * Math.PI * 440 * (at + sampleIndex)) / 48000));
   engine.push(block, block, 48000); // left, right, the sample rate
 }
-const g = sized(document.querySelector('canvas')!); // null while the canvas has no size
-if (g) drawRhythm(g, [...engine.history].reverse()); // the newest window first
+const surface = sized(document.querySelector('canvas')!); // null while the canvas has no size
+if (surface) drawRhythm(surface, [...engine.history].reverse()); // the newest window first
 ```
 
 Build and test:
